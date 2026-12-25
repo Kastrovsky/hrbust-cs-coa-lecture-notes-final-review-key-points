@@ -85,7 +85,7 @@ python scripts/fit_width.py apply --dir 配图 --md 讲义.md --rewrite-md
 ```
 
 - **文件侧只卡宽**（默认 1000 px）。高度大不是文件问题——`<img width>` 只给宽度、高度自动，显示高靠 `width` 收（默认上限 686 px，脚本会算出建议宽度）。
-- `--rewrite-md` 把 `![alt](p)` 换成 `<img src="p" width="W" alt="alt">`，`W` 取实际宽与上限的较小值；**找不到实体文件的一律不动**，免得改出裂图。
+- `--rewrite-md` 把 `!`alt`` 换成 `<img src="p" width="W" alt="alt">`，`W` 取实际宽与上限的较小值；**找不到实体文件的一律不动**，免得改出裂图。
 - 改完 grep 一遍残留的 `![](`，应为 0。
 
 ## 踩过的坑

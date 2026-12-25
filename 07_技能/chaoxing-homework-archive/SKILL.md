@@ -135,7 +135,7 @@ await el.addStyleTag({content: '.Py_answer,.Py_tk,.mark_answer,.analysis{display
 每道题末尾必须有一行：
 
 ```markdown
-**对应章节**：[第5章 输入输出系统 · 5.4 中断方式](../第5章_输入输出系统/5.4_中断方式_Interrupt.md)
+**对应章节**：`第5章 输入输出系统 · 5.4 中断方式`
 ```
 
 规则：
@@ -150,7 +150,7 @@ await el.addStyleTag({content: '.Py_answer,.Py_tk,.mark_answer,.analysis{display
 ````markdown
 ### 第 7 题
 
-![第7题原图](assets/ch05_q07.png)
+!`第7题原图`
 
 <details>
 <summary>展开答案与解析</summary>
@@ -163,7 +163,7 @@ await el.addStyleTag({content: '.Py_answer,.Py_tk,.mark_answer,.analysis{display
 
 **知识总结**：……
 
-**对应章节**：[第5章 · 5.4 中断方式](../第5章_输入输出系统/5.4_中断方式_Interrupt.md)
+**对应章节**：`第5章 · 5.4 中断方式`
 
 </details>
 ````
