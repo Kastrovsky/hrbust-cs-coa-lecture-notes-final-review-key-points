@@ -1,0 +1,24 @@
+# 系统/编辑器垃圾
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
+
+# Python 缓存
+__pycache__/
+*.pyc
+
+# 本仓库只收 Markdown + 图片；二进制办公文档不入库
+*.docx
+*.doc
+*.pdf
+*.ppt
+*.pptx
+*.zip
+*.7z
+
+# 本地临时目录
+.workbuddy/
+tmp/
+*.tmp
