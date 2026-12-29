@@ -846,7 +846,7 @@ ADD X,D 执行（6 拍，EA=(XR)+D）        STA * D 执行（4 拍，EA=(PC)+D�
 
 ```bash
 cd "D:/文件/大二/计算机组成原理"
-python D:/workbuddy-skills/review-kit/scripts/audit_speedref.py
+python <skills 根目录>/review-kit/scripts/audit_speedref.py
 ```
 
 脚本会输出：引用总数、题号对不上的行、图片缺失、表格列数不一致。

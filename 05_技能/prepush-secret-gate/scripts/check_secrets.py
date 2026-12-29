@@ -28,7 +28,7 @@ import sys
 import tempfile
 
 # 逐字清单：真实账号口令放在仓库之外，一行一个。可被 --literals 覆盖。
-DEFAULT_LITERALS = os.path.join(os.path.expanduser("~"), ".workbuddy", "scripts",
+DEFAULT_LITERALS = os.path.join(os.path.expanduser("~"), ".dsh", "scripts",
                                 "secret_literals.txt")
 
 # 通用模式：命中即拦。全部用字符类拆写，避免脚本自己被自己命中。

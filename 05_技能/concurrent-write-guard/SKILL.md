@@ -39,9 +39,9 @@ agent_created: true
 1. **稳定探针**（怀疑已在并发时）
 
    ```bash
-   "D:/workbuddy-envs/py313/Scripts/python.exe" \
-     "D:/workbuddy-skills/concurrent-write-guard/scripts/probe_stable.py" \
-     "D:/workbuddy-skills/skill-router/SKILL.md" "D:/workbuddy-skills/skill-router/references/distill-trigger.md" \
+   "<python 环境目录>/py313/Scripts/python.exe" \
+     "<skills 根目录>/concurrent-write-guard/scripts/probe_stable.py" \
+     "<skills 根目录>/skill-router/SKILL.md" "<skills 根目录>/skill-router/references/distill-trigger.md" \
      --interval 3 --rounds 5
    ```
 

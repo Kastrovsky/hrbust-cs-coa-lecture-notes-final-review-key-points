@@ -5,7 +5,7 @@
 用法：
     python sweep_tmp.py                      # dry-run，扫当前目录所在项目
     python sweep_tmp.py --root D:/某项目      # 指定项目根
-    python sweep_tmp.py --apply              # 真删，并把清单落到 .workbuddy/sweep-report-*.txt
+    python sweep_tmp.py --apply              # 真删，并把清单落到 .dsh/sweep-report-*.txt
     python sweep_tmp.py --keep draw_         # 临时排除名字含该串的条目
     python sweep_tmp.py --list-rules         # 只打印规则
 
@@ -25,7 +25,7 @@ import time
 from pathlib import Path
 
 # ---- 硬黑名单：路径中任一目录名命中即跳过，且在报告里说明原因 ----
-# 只比对"目录名"而不是子串，否则 workbuddy-skills 会被 skills 误伤
+# 只比对"目录名"而不是子串，否则 dsh-skills 会被 skills 误伤
 BLOCK_NAMES = {
     ".git": "版本库，不可逆",
     "node_modules": "依赖，重装代价高",
@@ -44,14 +44,14 @@ BLOCK_NAMES = {
 # 存档/备份区：哪怕是编译产物也不动——备份的意义就是"别碰"
 ARCHIVE_HINTS = ("备份", "backup", "_bak", "原版")
 
-# .workbuddy 下只有 tmp 子目录可以当垃圾，其余全是项目数据
-WORKBUDDY_DATA = ".workbuddy"
+# .dsh 下只有 tmp 子目录可以当垃圾，其余全是项目数据
+DSH_DATA = ".dsh"
 
 BUILD_EXT = {".o", ".obj", ".exe", ".pyc", ".out"}
 TMP_PATTERNS = ("*.tmp", "~$*")
 
-COMMON_TMP = Path("D:/workbuddy-envs/tmp")     # 自建的公共临时区
-SKILLS_DIR = Path("D:/workbuddy-skills")       # 技能实体，只清 __pycache__
+COMMON_TMP = Path("<python 环境目录>/tmp")     # 自建的公共临时区
+SKILLS_DIR = Path("<skills 根目录>")       # 技能实体，只清 __pycache__
 # 注意：不能用 Path("/tmp")——Windows 下那等于"当前盘根 \tmp"，而 Git Bash 的
 # /tmp 实际映射到系统临时目录。必须用 tempfile 取真实路径。
 LEGACY_TMP = Path(tempfile.gettempdir())
@@ -101,16 +101,16 @@ def blocked(path, root):
     # 顶层下划线目录是工作区，用途得人确认——真题切片、扩展素材都放这里
     try:
         rel = path.resolve().relative_to(root.resolve())
-        if rel.parts and rel.parts[0].startswith("_") and rel.parts[0] not in (WORKBUDDY_DATA,):
+        if rel.parts and rel.parts[0].startswith("_") and rel.parts[0] not in (DSH_DATA,):
             return "下划线开头的工作目录，用途待确认"
     except (ValueError, OSError):
         pass
-    # .workbuddy 只允许 tmp 子目录
+    # .dsh 只允许 tmp 子目录
     for i, name in enumerate(parts):
-        if name == WORKBUDDY_DATA:
+        if name == DSH_DATA:
             rest = parts[i + 1 :]
             if not rest or rest[0] != "tmp":
-                return ".workbuddy 下非 tmp（项目数据，不是垃圾）"
+                return ".dsh 下非 tmp（项目数据，不是垃圾）"
     return None
 
 
@@ -131,7 +131,7 @@ def guard_root(root):
 def iter_targets(root):
     """按类别产出 (kind, path)。只扫登记过的位置，不做全盘遍历。"""
     # A 项目临时区：整棵删
-    tmp_dir = root / WORKBUDDY_DATA / "tmp"
+    tmp_dir = root / DSH_DATA / "tmp"
     if tmp_dir.is_dir():
         for p in tmp_dir.iterdir():
             if p.name != ".keep":
@@ -251,10 +251,10 @@ def do_delete(found, root):
 
 
 def write_report(found, root, deleted, failed):
-    """把清单落到项目 .workbuddy 下（不是 tmp，免得被自己删掉）。"""
+    """把清单落到项目 .dsh 下（不是 tmp，免得被自己删掉）。"""
     try:
         stamp = time.strftime("%Y%m%d-%H%M%S")
-        out = root / WORKBUDDY_DATA / ("sweep-report-%s.txt" % stamp)
+        out = root / DSH_DATA / ("sweep-report-%s.txt" % stamp)
         out.parent.mkdir(parents=True, exist_ok=True)
         lines = ["临时产物清理报告 %s" % stamp, "扫描根：%s" % root, ""]
         for kind, path, size in found.values():
@@ -269,13 +269,13 @@ def write_report(found, root, deleted, failed):
 
 
 def rules():
-    print("可删：项目 .workbuddy/tmp、公共临时区、__pycache__、编译产物（%s）、*.tmp/~$*"
+    print("可删：项目 .dsh/tmp、公共临时区、__pycache__、编译产物（%s）、*.tmp/~$*"
           % " ".join(sorted(BUILD_EXT)))
     print("      /tmp 下「人起名」的编译产物（UUID 命名的运行时文件跳过）")
     print("不碰：")
     for name, why in sorted(BLOCK_NAMES.items()):
         print("    %-16s %s" % (name, why))
-    print("    %-16s %s" % (".workbuddy/*", "除 tmp 外的项目数据（记忆/会话/索引）"))
+    print("    %-16s %s" % (".dsh/*", "除 tmp 外的项目数据（记忆/会话/索引）"))
     print("    %-16s %s" % ("*备份*/*原版*", "存档区，连编译产物也不动"))
     print("    %-16s %s" % ("_ 开头顶层", "工作区，用途得人确认"))
     print("判据：删了能不能不看它就重新生成？能→可删；要问人→不删；不是我的→不碰。")

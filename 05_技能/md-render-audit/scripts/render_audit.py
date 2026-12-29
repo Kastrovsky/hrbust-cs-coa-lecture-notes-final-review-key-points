@@ -363,7 +363,7 @@ def audit(path, cache):
 def collect(root):
     """递归收集 md 文件。参数：根目录；返回：路径列表。
 
-    跳过 .git/.workbuddy 等隐藏目录与下划线开头的支撑目录。
+    跳过 .git/.dsh 等隐藏目录与下划线开头的支撑目录。
     """
     out = []
     for dirpath, dirnames, filenames in os.walk(root):

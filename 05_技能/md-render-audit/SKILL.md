@@ -40,16 +40,16 @@ agent_created: true
 
 ```bash
 # 全仓库
-python D:/workbuddy-skills/md-render-audit/scripts/render_audit.py --root "D:/文件/大二/随机数学"
+python <skills 根目录>/md-render-audit/scripts/render_audit.py --root "D:/文件/大二/随机数学"
 
 # 只查改动过的几份
-python D:/workbuddy-skills/md-render-audit/scripts/render_audit.py 备考/划重点.md 备考/复习纲要.md
+python <skills 根目录>/md-render-audit/scripts/render_audit.py 备考/划重点.md 备考/复习纲要.md
 
 # 警告也算失败（交付前用）
-python D:/workbuddy-skills/md-render-audit/scripts/render_audit.py --root . --strict
+python <skills 根目录>/md-render-audit/scripts/render_audit.py --root . --strict
 
 # 改脚本后先自检
-python D:/workbuddy-skills/md-render-audit/scripts/render_audit.py --selftest
+python <skills 根目录>/md-render-audit/scripts/render_audit.py --selftest
 ```
 
 退出码 0 = 通过，1 = 有 FAIL。输出按文件分组，`✗` 是渲染必坏、`·` 只是难看（如 mermaid 标签里 `f_i` 会原样显示）。

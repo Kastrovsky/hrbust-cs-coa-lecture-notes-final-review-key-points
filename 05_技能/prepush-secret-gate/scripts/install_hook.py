@@ -39,12 +39,12 @@ def hook_body(python_exe, scanner, scan_arg, hook_name):
     return """#!/bin/sh
 {marker}
 # 凭据闸门（{hook}）：命中即拒绝，宁可误拦不可漏放。误报处置见
-# D:/workbuddy-skills/prepush-secret-gate/references/false-positives.md
+# <skills 根目录>/prepush-secret-gate/references/false-positives.md
 PY="{py}"
 SCANNER="{sc}"
 if [ ! -f "$SCANNER" ]; then
     echo "凭据闸门：找不到扫描器 $SCANNER —— 拒绝继续（fail-closed）" >&2
-    echo "修法：python D:/workbuddy-skills/prepush-secret-gate/scripts/install_hook.py --force" >&2
+    echo "修法：python <skills 根目录>/prepush-secret-gate/scripts/install_hook.py --force" >&2
     exit 1
 fi
 if [ ! -x "$PY" ] && ! command -v "$PY" >/dev/null 2>&1; then

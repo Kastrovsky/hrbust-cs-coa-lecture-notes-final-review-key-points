@@ -259,7 +259,7 @@
 ## 八、例题巡检结果（2026-11-26）
 
 > 做法：把本批交付里**所有带数字的例题**（含并入讲义的、精讲里的）逐题用脚本重算一遍，不靠"看起来对"。
-> 脚本：`D:/workbuddy-skills/_tmp_verify/verify_examples.py`（纯标准库，用 `struct` 反解 IEEE 754、用位运算模拟 Booth / 原码一位乘 / 加减交替除法）。
+> 脚本：`<skills 根目录>/_tmp_verify/verify_examples.py`（纯标准库，用 `struct` 反解 IEEE 754、用位运算模拟 Booth / 原码一位乘 / 加减交替除法）。
 
 ### 8.1 覆盖与结果
 

@@ -39,8 +39,8 @@ agent_created: true
 
 ```bash
 # 1) 装钩子（幂等；已有其他钩子会跳过，加 --force 才覆盖并备份）
-"D:/workbuddy-envs/py313/Scripts/python.exe" \
-  "D:/workbuddy-skills/prepush-secret-gate/scripts/install_hook.py" \
+"<python 环境目录>/py313/Scripts/python.exe" \
+  "<skills 根目录>/prepush-secret-gate/scripts/install_hook.py" \
   --repo "D:/文件/大二/数电"
 
 # 2) 反向测试：塞一条假凭据，必须被拦下（不测就等于没装）
@@ -53,8 +53,8 @@ agent_created: true
 ## Workflow 2：推送前手动过闸
 
 ```bash
-"D:/workbuddy-envs/py313/Scripts/python.exe" \
-  "D:/workbuddy-skills/prepush-secret-gate/scripts/check_secrets.py" --history
+"<python 环境目录>/py313/Scripts/python.exe" \
+  "<skills 根目录>/prepush-secret-gate/scripts/check_secrets.py" --history
 ```
 
 - 退出码 0 才算"可推"；退出码 2 是环境/用法问题，别当成"干净"。
@@ -80,7 +80,7 @@ agent_created: true
 1. 浏览器 profile 目录（Chromium 的 `Login Data` / `Web Data`）——抓取用完即删。
 2. `.playwright-cli/page-*.yml` 等登录页快照——里面常带**已填入的密码框值**。
 3. 截图 / 录屏——登录后的页面、地址栏里带 `enc`/`token` 的 URL。
-4. 项目记忆与 `.workbuddy/` 日志——可以写"用户给了账号密码"，**绝不能写具体值**；这些目录应在 `.gitignore` 里，仍要自查。
+4. 项目记忆与 `.dsh/` 日志——可以写"用户给了账号密码"，**绝不能写具体值**；这些目录应在 `.gitignore` 里，仍要自查。
 5. 报告与回复——只打码，检查动作本身不制造新泄漏。
 
 ## 铁律
@@ -99,7 +99,7 @@ agent_created: true
 | `scripts/check_secrets.py` | 扫描器。`--staged` / `--worktree` / `--history` / `--all` / 指定文件 / `--literals` 覆盖清单路径 | `--selftest`：9 例（7 条模式 + 打码不复现 + 逐字清单） |
 | `scripts/install_hook.py` | 装/查/卸 git 钩子。`--repo`、`--hooks`、`--python`、`--force`、`--status`、`--remove` | 装完必须做反向测试 |
 
-默认逐字清单：`~/.workbuddy/scripts/secret_literals.txt`（在仓库外；没有也不报错，只跑通用模式）。
+默认逐字清单：`~/.dsh/scripts/secret_literals.txt`（在仓库外；没有也不报错，只跑通用模式）。
 
 ## 验收清单
 

@@ -21,8 +21,8 @@ agent_created: true
 
 | 类别 | 典型路径 | 为什么安全 |
 |---|---|---|
-| 项目临时区 | `{项目}/.workbuddy/tmp/**` | 约定俗成只放本次任务的中间物 |
-| 我的公共临时区 | `D:/workbuddy-envs/tmp/**`（保留 `.keep`） | 自建的约定目录 |
+| 项目临时区 | `{项目}/.dsh/tmp/**` | 约定俗成只放本次任务的中间物 |
+| 我的公共临时区 | `<python 环境目录>/tmp/**`（保留 `.keep`） | 自建的约定目录 |
 | 编译产物 | `*.o` `*.obj` `*.pyc` `a.out` `*.exe` | 源码在，一条 `gcc` 就回来 |
 | 解释器缓存 | `__pycache__/` | 下次自动重建 |
 | 一次性脚本 | 我建的 `draw_*.py` `conv_*.py` 之类 | 结论已落进文档，脚本没留的价值 |
@@ -33,9 +33,9 @@ agent_created: true
 | 类别 | 路径特征 | 后果 |
 |---|---|---|
 | 应用运行时 | 系统 `%TEMP%` 下 UUID 命名的 `.tmp` / `.tmp.node` | 应用正在写，删了可能崩 |
-| 用户记忆 | `.workbuddy/memory/` | 跨会话语义丢失 |
-| 会话与产物索引 | `.workbuddy/projects/`、`artifact-index/`、`blobs/`、`changes-*` | 历史检索断裂 |
-| 技能实体 | `.workbuddy/skills/`、`D:/workbuddy-skills/` 本身 | 技能库损坏 |
+| 用户记忆 | `.dsh/memory/` | 跨会话语义丢失 |
+| 会话与产物索引 | `.dsh/projects/`、`artifact-index/`、`blobs/`、`changes-*` | 历史检索断裂 |
+| 技能实体 | `.dsh/skills/`、`<skills 根目录>/` 本身 | 技能库损坏 |
 | 版本库 | `.git/` | 不可逆 |
 | 依赖 | `node_modules/` | 重装代价高 |
 | 个人目录 | Desktop / Downloads / Documents / 用户主目录 | 高危区，整类排除 |
@@ -51,7 +51,7 @@ python scripts/sweep_tmp.py
 # 2) 换项目根
 python scripts/sweep_tmp.py --root "D:/文件/大二/数据结构"
 
-# 3) 确认清单无误后真删，同时把清单落到 .workbuddy/sweep-report-*.txt
+# 3) 确认清单无误后真删，同时把清单落到 .dsh/sweep-report-*.txt
 python scripts/sweep_tmp.py --apply
 
 # 4) 临时排除某个名字（如还在用的脚本）
@@ -72,9 +72,9 @@ python scripts/sweep_tmp.py --list-rules
 
 - **`/tmp` 不是我的目录**。Git Bash 的 `/tmp` 映射到系统临时目录（`%TEMP%`），里面几百个 UUID `.tmp` 正在被应用写。曾经的错误是"顺手 `rm -rf /tmp/*`"，现在规则是只删**自己具名的**产物（如 `t76.exe`），UUID 命名的一律跳过。
 - **`Path("/tmp")` 在 Windows 上指错地方**。Python 会把它解释成"当前盘根 `\tmp`"，跟 Git Bash 的 `/tmp` 完全是两回事——第一次写这个脚本时因此漏扫了真正的遗留产物。必须用 `tempfile.gettempdir()`。
-- **编译产物别输出到 `/tmp`**。那是 C 盘的系统区，我们的约定是 `D:/workbuddy-envs/tmp`。在 `/tmp` 编译会同时踩两条规矩（C 盘写文件 + 收尾易漏）。
-- **"说清理了"≠"清理了"**。2026-11-12 那次汇报写着清理完毕，实际 `.workbuddy/tmp` 清了、`/tmp` 下编译的 `.exe` 忘了。所以第 3 步的复查是必须的。
-- **`.workbuddy/` 不等于临时目录**。它是项目数据目录（记忆、会话、产物索引），只有 `tmp/` 子目录可以当垃圾。
+- **编译产物别输出到 `/tmp`**。那是 C 盘的系统区，我们的约定是 `<python 环境目录>/tmp`。在 `/tmp` 编译会同时踩两条规矩（C 盘写文件 + 收尾易漏）。
+- **"说清理了"≠"清理了"**。2026-11-12 那次汇报写着清理完毕，实际 `.dsh/tmp` 清了、`/tmp` 下编译的 `.exe` 忘了。所以第 3 步的复查是必须的。
+- **`.dsh/` 不等于临时目录**。它是项目数据目录（记忆、会话、产物索引），只有 `tmp/` 子目录可以当垃圾。
 - **备份区看着像垃圾但不是**。`备份_原始代码/` 里有两个 `.exe`，规则上属"编译产物"，但它在存档区里——备份的意义就是原样别动。同理，`_` 开头的顶层目录（`_src_extract/` 实为真题扫描图素材）要先问再动。
-- **删完要能追溯**。`--apply` 会把完整清单落到 `.workbuddy/sweep-report-*.txt`，不是删完就算。出问题时靠它知道动过什么。
+- **删完要能追溯**。`--apply` 会把完整清单落到 `.dsh/sweep-report-*.txt`，不是删完就算。出问题时靠它知道动过什么。
 - **别删正在用的东西**。在跑的 dev server、待提交的中间稿、正在生成的图片，先关掉/提交再说。

@@ -68,7 +68,7 @@ python -c "from PIL import Image; im=Image.open(r'图片.jpg'); print(im.getexif
 所以只要有引用，就**必须**跑：
 
 ```bash
-python D:/workbuddy-skills/review-kit/scripts/audit_speedref.py --root "D:/文件/大二/计算机组成原理"
+python <skills 根目录>/review-kit/scripts/audit_speedref.py --root "D:/文件/大二/计算机组成原理"
 ```
 
 它会解析每套卷的「大题 → 题号」两级索引，把文档里所有 `卷NN 一2` / `卷NN 五（二）` 逐一对号，同时查图片缺失与表格列数。

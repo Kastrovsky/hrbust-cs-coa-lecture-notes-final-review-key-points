@@ -16,14 +16,14 @@
 #   3) 截图前注入 CSS 隐藏答案区（.Py_answer/.Py_tk），否则图里直接剧透正确答案。
 #   4) 批阅页直接 goto 会报「3004 无权限」，必须从列表页点进去（--dowork 模式除外）。
 #
-# 凭据：从 ~/.workbuddy/scripts/secret_literals.txt 的第 3 行（账号）与第 4 行（密码）读取，
+# 凭据：从 ~/.dsh/scripts/secret_literals.txt 的第 3 行（账号）与第 4 行（密码）读取，
 #       该文件永远放在仓库之外。
 set -u
-export PATH="/c/Users/<user>/.workbuddy/binaries/node/versions/<ver>:$PATH"
+export PATH="/c/Users/<user>/.dsh/binaries/node/versions/<ver>:$PATH"
 
 WORKDIR="${CX_WORKDIR:-$HOME/AppData/Local/Temp/wb_chaoxing2}"
 PROFILE="${CX_PROFILE:-$WORKDIR/profile}"
-L="$HOME/.workbuddy/scripts/secret_literals.txt"
+L="$HOME/.dsh/scripts/secret_literals.txt"
 mkdir -p "$WORKDIR" && cd "$WORKDIR" || exit 1
 
 ACC=$(sed -n '3p' "$L" 2>/dev/null)

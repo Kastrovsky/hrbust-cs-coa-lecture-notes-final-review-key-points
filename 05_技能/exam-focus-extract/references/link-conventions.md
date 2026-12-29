@@ -14,7 +14,7 @@
 **别手算**：直接跑
 
 ```bash
-python D:/workbuddy-skills/exam-focus-extract/scripts/anchor_audit.py --root <目录>
+python <skills 根目录>/exam-focus-extract/scripts/anchor_audit.py --root <目录>
 ```
 
 或调用仓库自己的 `audit_refs.py` 里的 `slug()`。
@@ -73,7 +73,7 @@ python D:/workbuddy-skills/exam-focus-extract/scripts/anchor_audit.py --root <�
 python 工具/audit_refs.py --root 备考        # 题号在不在索引里 / 归章 / 表格列数 / 链接与锚点
 python 工具/check_links.py --root 备考       # 相对链接的文件在不在
 python 工具/audit_semantics.py --root 备考   # 链接文字说的事与落点是否同一件
-python D:/workbuddy-skills/exam-focus-extract/scripts/anchor_audit.py --root 备考   # 锚点逐条对标题
+python <skills 根目录>/exam-focus-extract/scripts/anchor_audit.py --root 备考   # 锚点逐条对标题
 ```
 
 通过标准：`问题 0 条` / `全部相对链接均有效` / `指错 0 条` / `问题 0 条`。

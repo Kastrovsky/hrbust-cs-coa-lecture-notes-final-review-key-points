@@ -30,7 +30,7 @@ agent_created: true
 
 不用：
 - **从真题里挑题组卷**——那是 `exam-review-kit`（本技能只管"已经选好题之后怎么排"）
-- docx 内容美化、公文合同、报告排版——`workbuddy-office-routing` → `workbuddy-docx`
+- docx 内容美化、公文合同、报告排版——`dsh-office-routing` → `dsh-docx`
 - 只查 Markdown 能不能渲染——`md-render-audit`
 - 纯讲义/笔记的 md 排版——`handwritten-study-notes`
 

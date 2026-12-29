@@ -97,5 +97,5 @@ agent_created: true
 - `scripts/check_compile.sh` — 递归编译工程内所有 `.c` 并统计失败数（C 课程核验用，仅含编程课程执行）。
 
 ## Memory Logging
-完成实质性工作后，向项目级 daily log（`.workbuddy/memory/YYYY-MM-DD.md`）追加一句简述；
+完成实质性工作后，向项目级 daily log（`.dsh/memory/YYYY-MM-DD.md`）追加一句简述；
 跨项目的用户习惯写入用户级 `MEMORY.md`。详见主系统 memory 规则。

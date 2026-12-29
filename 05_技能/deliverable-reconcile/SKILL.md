@@ -51,8 +51,8 @@ int main(void) {
 编译与验证：
 
 ```bash
-gcc -Wall -Wextra -std=c11 -o "D:/workbuddy-envs/tmp/demo.exe" "03_xxx.c" && \
-  "D:/workbuddy-envs/tmp/demo.exe"
+gcc -Wall -Wextra -std=c11 -o "<python 环境目录>/tmp/demo.exe" "03_xxx.c" && \
+  "<python 环境目录>/tmp/demo.exe"
 ```
 
 零警告才算过；旧演示的输出必须与文档里原有输出块一致。
@@ -62,7 +62,7 @@ gcc -Wall -Wextra -std=c11 -o "D:/workbuddy-envs/tmp/demo.exe" "03_xxx.c" && \
 在文档里给每个输出块加标记（标记紧挨在围栏块上方）：
 
 ````markdown
-<!-- verify: "D:/workbuddy-envs/tmp/demo.exe" -->
+<!-- verify: "<python 环境目录>/tmp/demo.exe" -->
 ```text
 v0 -> v2 : 10
 v0 -> v4 : 30
@@ -72,8 +72,8 @@ v0 -> v4 : 30
 然后：
 
 ```bash
-"D:/workbuddy-envs/py313/Scripts/python.exe" \
-  "D:/workbuddy-skills/deliverable-reconcile/scripts/reconcile.py" outputs "作业/01_第1章_xxx.md"
+"<python 环境目录>/py313/Scripts/python.exe" \
+  "<skills 根目录>/deliverable-reconcile/scripts/reconcile.py" outputs "作业/01_第1章_xxx.md"
 ```
 
 退出码 0 = 全部行都能在真实 stdout 里找到；1 = 有行对不上（**改文档，不改程序**，除非程序本身算错）；2 = 命令跑不起来。
@@ -83,8 +83,8 @@ v0 -> v4 : 30
 ## Workflow: 链接自检
 
 ```bash
-"D:/workbuddy-envs/py313/Scripts/python.exe" \
-  "D:/workbuddy-skills/deliverable-reconcile/scripts/reconcile.py" links "作业" --ext md
+"<python 环境目录>/py313/Scripts/python.exe" \
+  "<skills 根目录>/deliverable-reconcile/scripts/reconcile.py" links "作业" --ext md
 ```
 
 `links` 接受单个文档或整个目录；只查相对路径（`http(s)://`、`mailto:`、纯锚点跳过），`%20` 会解码后再找。退出码 1 表示有断链。
