@@ -19,7 +19,7 @@
 # 凭据：从 ~/.dsh/scripts/secret_literals.txt 的第 3 行（账号）与第 4 行（密码）读取，
 #       该文件永远放在仓库之外。
 set -u
-export PATH="/c/Users/<user>/.dsh/binaries/node/versions/<ver>:$PATH"
+export PATH="<node 可执行目录>:$PATH"
 
 WORKDIR="${CX_WORKDIR:-$HOME/AppData/Local/Temp/wb_chaoxing2}"
 PROFILE="${CX_PROFILE:-$WORKDIR/profile}"

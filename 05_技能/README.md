@@ -1,4 +1,4 @@
-# 07_技能 · 配套技能包（Skill Pack）
+# 05_技能 · 配套技能包（Skill Pack）
 
 > 这些技能是本仓库在整理「讲义 / 考点 / 真题 / 试卷」过程中沉淀下来的可复用工作流（纯 Markdown 说明 + 少量脚本）。
 > 每个子目录一份 `SKILL.md`（有些带 `scripts/`、`references/`）。可直接复制到你自己的 skills 目录使用，也可只当方法论文档读。
@@ -31,6 +31,18 @@
    - `md-render-audit/scripts/render_audit.py <file>` —— 渲染审计；
    - `deliverable-reconcile/scripts/reconcile.py links <dir> --ext md` —— 相对链接对账；
    - `prepush-secret-gate/scripts/check_secrets.py --staged` —— 凭据闸门。
+
+## 装到别的电脑上（依赖与路径）
+
+- **运行环境**：Python 3.8+（绝大多数脚本只用标准库）。个别技能另有依赖：
+  - `course-figure-pipeline`：`pip install pymupdf pillow`（裁课件 PDF / 压图）
+  - `exam-paper-docx`：`pip install python-docx`（生成 Word）
+  - `chaoxing-homework-archive`：`pip install playwright` 再 `playwright install chromium`，并把 SKILL.md 里的 `<playwright chromium 的 chrome.exe 路径>` 换成你机器上的实际路径
+  - `office` 系列：需要本机装 Office / WPS
+- **先看用法**：每个脚本都支持 `python <脚本> --help`；本文件提到的三条收尾闸门（`render_audit.py`、`reconcile.py`、`check_secrets.py`）改完文档就跑一遍。
+- **默认路径都是占位符**：`<skills 根目录>`、`<python 环境目录>`、`<你的资料目录>`、`~/.dsh/...` —— 换成你自己的目录即可，不需要改逻辑。
+- **凭据闸门**默认找 `~/.dsh/scripts/secret_literals.txt`；找不到时会打印提示并**降级为通用规则**（仍然会拦账号/口令/手机号/令牌这类模式），也可用 `--literals <路径>` 指定。
+- **跨平台**：`.py` 脚本 Windows / macOS / Linux 通吃；`.sh` 文件用 Git Bash / bash 跑；文档里的 PowerShell 片段是 Windows 例子，换平台按等价 bash 命令改写。
 
 ## 版权
 

@@ -276,7 +276,7 @@ await el.addStyleTag({content: '.Py_answer,.Py_tk,.mark_answer,.analysis{display
 `playwright-cli.js` 依赖的 `node_modules` 是空的（报 `Cannot find module 'playwright/lib/mcp/terminal/program'`），
 `scripts/shoot_stem.sh` 直接失效；`pip install playwright` 也不通（镜像里没有可用版本）。可用替代：
 `npm install playwright-core`（走 npm 源，数秒装完）→ 用
-`chromium.launchPersistentContext(profile, { executablePath: '~/AppData/Local/ms-playwright/chromium-1208/chrome-win64/chrome.exe' })`
+`chromium.launchPersistentContext(profile, { executablePath: '<playwright chromium 的 chrome.exe 路径>' })`
 自己写一个 node 脚本，登录、抓取、`el.screenshot()` 全在一次 `node` 调用里跑完（仍遵守"一条命令跑完"的规矩）。
 另一个省事的点：**批阅页只截 `h3.mark_name` 就等于题干**——`.mark_answer` 是它的兄弟节点，
 天然不会把"我的答案/参考答案"截进去，只留 fixed 顶栏需要压掉。
